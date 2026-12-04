@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Icon } from './Icon';
-import { isInvitationPhase } from '../config/eventPhase';
+import { isInvitationPhase, isRegistrationClosed, liveCtaLabel, EFC_2026_PATH } from '../config/eventPhase';
 
 const STORAGE_KEY = 'gfh_contest_banner_dismissed';
 
@@ -10,6 +10,7 @@ export function TopAnnouncementBanner() {
   const [visible, setVisible] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const invite = isInvitationPhase();
+  const closed = isRegistrationClosed();
 
   useEffect(() => {
     try {
@@ -60,10 +61,10 @@ export function TopAnnouncementBanner() {
               <span className="hidden text-white/30 md:inline" aria-hidden="true">·</span>
 
               <Link
-                to={invite ? '/invitation' : '/concours'}
+                to={closed ? `${EFC_2026_PATH}#direct` : invite ? '/invitation' : '/concours'}
                 className="group inline-flex items-center gap-1 font-bold text-white underline decoration-blue-400 underline-offset-4 transition hover:text-blue-200 hover:decoration-white"
               >
-                <span>{invite ? 'Demander une invitation' : 'Participer au concours'}</span>
+                <span>{closed ? liveCtaLabel() : invite ? 'Demander une invitation' : 'Participer au concours'}</span>
                 <Icon
                   name="arrow"
                   className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"

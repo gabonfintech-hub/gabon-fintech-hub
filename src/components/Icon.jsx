@@ -48,6 +48,19 @@ export function Icon({
       </svg>
     );
 
+  // Appareil photo
+  if (name === 'camera')
+    return (
+      <svg {...common}>
+        <path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z" />
+        <circle cx="12" cy="13" r="3.5" />
+      </svg>
+    );
+
+  // Chevron vers le bas (menus déroulants)
+  if (name === 'chevron-down')
+    return <svg {...common}><path d="m6 9 6 6 6-6" /></svg>;
+
   // Éclair / rapidité
   if (name === 'bolt' || name === 'lightning')
     return <svg {...common}><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>;
