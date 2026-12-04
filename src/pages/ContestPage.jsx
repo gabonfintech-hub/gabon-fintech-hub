@@ -7,12 +7,13 @@ import { concoursData } from '../data';
 import { ContestCirclesIllustration } from '../features/contest/ContestCirclesIllustration';
 import { ContestInBrief } from '../features/contest/ContestInBrief';
 import { ContestFaq } from '../features/contest/ContestFaq';
-import { isInvitationPhase } from '../config/eventPhase';
+import { isRegistrationClosed, liveCtaLabel, EFC_2026_PATH, isInvitationPhase } from '../config/eventPhase';
 
 export function ContestPage() {
   // Les candidatures passent par le formulaire officiel (lien des flyers / QR codes)
   const APPLICATION_URL = 'https://postuler.gabonfintech-hub.com';
   const invite = isInvitationPhase();
+  const closed = isRegistrationClosed();
 
   return (
     <>
@@ -59,8 +60,8 @@ export function ContestPage() {
             {/* Bouton d'ancrage vers le formulaire */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               {invite ? (
-                <Button to="/invitation" light>
-                  Demander une invitation <Icon className="h-4 w-4" />
+                <Button to={closed ? `${EFC_2026_PATH}#direct` : '/invitation'} light>
+                  {closed ? liveCtaLabel() : 'Demander une invitation'} <Icon className="h-4 w-4" />
                 </Button>
               ) : (
                 <Button href={APPLICATION_URL} target="_blank" rel="noopener noreferrer" light>
@@ -90,14 +91,16 @@ export function ContestPage() {
               {invite ? 'Assistez à la finale' : 'Prêt à représenter le Gabon ?'}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-ivory-100/90">
-              {invite
-                ? 'Les candidatures sont closes et les six finalistes sont connus. La finale du 5 décembre 2026 est privée : demandez votre invitation.'
+              {closed
+                ? 'Les demandes d’invitation sont closes. Suivez la finale du 5 décembre 2026 en direct sur LinkedIn et YouTube.'
+                : invite
+                ? 'Les candidatures sont closes et les six finalistes sont connus. La finale du 5 décembre 2026 est privée : demandez votre invitation avant le vendredi 4 décembre à 19h00 (heure de Libreville).'
                 : 'Les candidatures se font via notre formulaire officiel. Date limite : 12 novembre 2026.'}
             </p>
             <div className="mt-8 flex justify-center">
               {invite ? (
-                <Button to="/invitation" light>
-                  Demander une invitation <Icon className="h-4 w-4" />
+                <Button to={closed ? `${EFC_2026_PATH}#direct` : '/invitation'} light>
+                  {closed ? liveCtaLabel() : 'Demander une invitation'} <Icon className="h-4 w-4" />
                 </Button>
               ) : (
                 <Button href={APPLICATION_URL} target="_blank" rel="noopener noreferrer" light>

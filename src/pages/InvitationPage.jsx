@@ -6,8 +6,14 @@ import { Icon } from '../components/Icon';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SeoMeta } from '../components/SeoMeta';
 import { submitInvitationRequest } from '../services/invitationService';
+import { LiveStreamLinks } from '../components/LiveStreamLinks';
+import { Link } from 'react-router-dom';
 import {
   isInvitationPhase,
+  isRegistrationClosed,
+  getEventPhase,
+  INVITATIONS_CLOSE_LABEL,
+  EFC_2026_PATH,
   APPLICATION_URL,
   APPLICATIONS_DEADLINE_LABEL,
   INVITATIONS_OPEN_LABEL,
@@ -24,6 +30,7 @@ const PROFILES = [
 
 export function InvitationPage() {
   const open = isInvitationPhase();
+  const closed = isRegistrationClosed();
 
   return (
     <>
@@ -43,25 +50,55 @@ export function InvitationPage() {
                 ELITE FINTECH COMPETITION · FINALE
               </Eyebrow>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-200">
-                Sur invitation · Places limitées
+                {closed ? 'Inscriptions closes · En direct sur LinkedIn et YouTube' : 'Sur invitation · Places limitées'}
               </span>
             </div>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-[-.06em] md:text-5xl">
-              Demander une invitation
+              {closed ? 'Suivez la finale en direct' : 'Demander une invitation'}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-ivory-100/85 md:text-lg">
-              Assistez à la finale privée du 5 décembre 2026 à Libreville : six fintechs gabonaises
-              présentent leur solution devant un jury d'experts. Chaque demande est étudiée par
-              l'équipe du Hub ; le lieu est communiqué avec l'invitation.
+              {closed
+                ? "Six fintechs gabonaises présentent leur solution devant un jury d'experts. Les demandes d'invitation sont closes, mais la finale est retransmise en direct sur LinkedIn et YouTube."
+                : "Assistez à la finale privée du 5 décembre 2026 : six fintechs gabonaises présentent leur solution devant un jury d'experts. Chaque demande est étudiée par l'équipe du Hub ; le lieu est communiqué avec l'invitation."}
             </p>
+            {!closed && open && (
+              <p className="mt-3 text-sm font-semibold text-amber-200">
+                Demandes ouvertes jusqu'au {INVITATIONS_CLOSE_LABEL}.
+              </p>
+            )}
           </ScrollReveal>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-5 py-12 md:py-16 lg:px-8">
-        {open ? <InvitationForm /> : <NotYetOpen />}
+        {closed ? <RegistrationClosed /> : open ? <InvitationForm /> : <NotYetOpen />}
       </section>
     </>
+  );
+}
+
+function RegistrationClosed() {
+  const replay = getEventPhase() === 'replay';
+  return (
+    <div className="rounded-3xl border border-navy-900/10 bg-white p-7 text-center md:p-10">
+      <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-amber-100 text-amber-700">
+        <Icon name="lock" className="h-5 w-5" ariaHidden={true} />
+      </span>
+      <h2 className="mt-4 font-display text-2xl font-semibold text-navy-950">
+        Les demandes d'invitation sont closes.
+      </h2>
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-navy-800/80">
+        {replay
+          ? "Merci pour votre intérêt ! La finale de l'Elite FinTech Competition a eu lieu le samedi 5 décembre 2026 : revivez-la sur notre page LinkedIn et notre chaîne YouTube."
+          : "Merci pour votre intérêt ! Les inscriptions ont pris fin le vendredi 4 décembre 2026 à 19h00 (heure de Libreville). Nous vous invitons à suivre la finale en direct le samedi 5 décembre, à partir de 10h30, sur notre page LinkedIn ou notre chaîne YouTube."}
+      </p>
+      <LiveStreamLinks className="mt-6 justify-center" />
+      <p className="mt-6 text-sm">
+        <Link to={EFC_2026_PATH} className="font-semibold text-blue-800 hover:underline">
+          Voir le programme de la finale
+        </Link>
+      </p>
+    </div>
   );
 }
 
@@ -95,6 +132,10 @@ function InvitationForm() {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
+    if (isRegistrationClosed()) {
+      setErrorMessage("Les demandes d'invitation sont closes depuis le vendredi 4 décembre à 19h00. Suivez la finale en direct sur LinkedIn ou YouTube.");
+      return;
+    }
     setErrorMessage(null);
     setLoading(true);
     try {
