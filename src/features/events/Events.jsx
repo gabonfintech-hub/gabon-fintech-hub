@@ -5,7 +5,7 @@ import { Button } from '../../components/Button';
 import { Eyebrow } from '../../components/Eyebrow';
 import { ScrollReveal } from '../../components/ScrollReveal';
 import { Link } from 'react-router-dom';
-import { isInvitationPhase } from '../../config/eventPhase';
+import { isInvitationPhase, EFC_2026_PATH } from '../../config/eventPhase';
 
 export function Events() {
   const shouldReduceMotion = useReducedMotion();
@@ -18,8 +18,8 @@ export function Events() {
       category: 'Organisé par le GFH · 1re édition',
       when: '5 décembre 2026 · Gabon',
       description: 'Événement privé : six fintechs gabonaises finalistes devant un jury d’experts, pour représenter le Gabon au CAFS 2027.',
-      href: invite ? '/invitation' : 'https://postuler.gabonfintech-hub.com',
-      cta: invite ? 'Demander une invitation' : 'Postuler avant le 12 novembre',
+      href: invite ? EFC_2026_PATH : 'https://postuler.gabonfintech-hub.com',
+      cta: invite ? 'Programme, direct et photos' : 'Postuler avant le 12 novembre',
     },
     {
       title: 'Canada Africa FinTech Summit 2027',
@@ -117,6 +117,13 @@ export function Events() {
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <Link
+              to={EFC_2026_PATH}
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-800 transition hover:text-blue-900"
+            >
+              <span>Programme, direct et photos</span>
+              <Icon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+            <Link
               to="/concours"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-blue-800 transition hover:text-blue-900"
             >
@@ -158,14 +165,25 @@ export function Events() {
                 <span className="h-2 w-2 rounded-full bg-blue-500" />
                 {evt.when}
               </span>
-              <a
-                href={evt.href}
-                {...(evt.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                className="group mt-3 flex items-center gap-1.5 text-xs font-bold text-blue-800 transition hover:text-blue-900"
-              >
-                <span>{evt.cta}</span>
-                <Icon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </a>
+              {evt.href.startsWith('/') ? (
+                <Link
+                  to={evt.href}
+                  className="group mt-3 flex items-center gap-1.5 text-xs font-bold text-blue-800 transition hover:text-blue-900"
+                >
+                  <span>{evt.cta}</span>
+                  <Icon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              ) : (
+                <a
+                  href={evt.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-3 flex items-center gap-1.5 text-xs font-bold text-blue-800 transition hover:text-blue-900"
+                >
+                  <span>{evt.cta}</span>
+                  <Icon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </a>
+              )}
             </div>
           </motion.div>
         ))}
