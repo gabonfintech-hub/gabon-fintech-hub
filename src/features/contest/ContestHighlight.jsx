@@ -4,7 +4,7 @@ import { Icon } from '../../components/Icon';
 import { Eyebrow } from '../../components/Eyebrow';
 import { ScrollReveal } from '../../components/ScrollReveal';
 import { fadeUp, scaleIn } from '../../lib/animations';
-import { isInvitationPhase } from '../../config/eventPhase';
+import { isInvitationPhase, isRegistrationClosed, liveCtaLabel, EFC_2026_PATH } from '../../config/eventPhase';
 
 export function ContestHighlight() {
   const shouldReduceMotion = useReducedMotion();
@@ -141,6 +141,7 @@ export function ContestHighlight() {
 
 /* À partir du 13 novembre : deux parcours bien distincts pour éviter toute confusion */
 function ChoiceCards() {
+  const closed = isRegistrationClosed();
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
       <div className="rounded-2xl border border-white/10 bg-white/5 p-5 opacity-80">
@@ -154,14 +155,20 @@ function ChoiceCards() {
       </div>
       <div className="rounded-2xl border border-blue-300/50 bg-blue-300/10 p-5 shadow-[0_0_30px_rgba(56,189,248,0.15)]">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-display text-base font-bold text-white">Je souhaite assister à la finale</h3>
-          <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-200">OUVERT</span>
+          <h3 className="font-display text-base font-bold text-white">
+            {closed ? 'Je souhaite suivre la finale' : 'Je souhaite assister à la finale'}
+          </h3>
+          <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-200">
+            {closed ? 'EN LIGNE' : 'OUVERT'}
+          </span>
         </div>
         <p className="mt-2 text-xs leading-5 text-white/80">
-          Partenaires, investisseurs, institutions, médias : demandez votre invitation. Places limitées, lieu communiqué avec l'invitation.
+          {closed
+            ? 'Les demandes d’invitation sont closes. La finale est retransmise en direct sur LinkedIn et YouTube.'
+            : "Partenaires, investisseurs, institutions, médias : demandez votre invitation avant le vendredi 4 décembre à 19h00 (heure de Libreville). Places limitées."}
         </p>
-        <Button to="/invitation" light className="mt-4 font-bold">
-          Demander une invitation <Icon className="h-4 w-4" />
+        <Button to={closed ? `${EFC_2026_PATH}#direct` : '/invitation'} light className="mt-4 font-bold">
+          {closed ? liveCtaLabel() : 'Demander une invitation'} <Icon className="h-4 w-4" />
         </Button>
       </div>
     </div>
