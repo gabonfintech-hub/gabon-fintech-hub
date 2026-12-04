@@ -256,6 +256,14 @@ export default async function handler(req, res) {
       process.env.VITE_TEST_MODE === 'true'
     );
 
+    // Demandes d'invitation closes le vendredi 4 décembre 2026 à 19h00 (heure de Libreville)
+    if (formType === 'invitation' && !isTest && Date.now() >= Date.parse('2026-12-04T19:00:00+01:00')) {
+      return res.status(403).json({
+        message:
+          "Les demandes d'invitation sont closes depuis le vendredi 4 décembre à 19h00 (heure de Libreville). Suivez la finale en direct sur LinkedIn ou YouTube.",
+      });
+    }
+
     const recipientEmail = isTest ? TEST_NOTIFICATION_EMAIL : DEFAULT_NOTIFICATION_EMAIL;
     const utmSource = data.utmSource || data.source || req.headers['referer'] || '';
 
