@@ -15,6 +15,7 @@ import { StartupRegistrationPage } from './pages/StartupRegistrationPage';
 import { ContestPage } from './pages/ContestPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { InvitationPage } from './pages/InvitationPage';
+import { EliteFintech2026Page } from './pages/EliteFintech2026Page';
 
 export default function App() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/invitation" element={<InvitationPage />} />
             <Route path="/communautes" element={<CommunityPage />} />
             <Route path="/evenements" element={<EventsPage />} />
+            <Route path="/evenements/elite-fintech-competition-2026" element={<EliteFintech2026Page />} />
             <Route path="/ressources" element={<ResourcesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />
