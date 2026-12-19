@@ -28,9 +28,9 @@ export const LIVE_LINKS = {
   youtube: 'https://www.youtube.com/@financialinclusiontv7635',
 };
 
-/** Où retrouver toutes les photos. */
+/** Où retrouver toutes les photos (publication LinkedIn de la finale). */
 export const PHOTO_LINKS = {
-  linkedin: 'https://www.linkedin.com/company/gabon-fintech-hub',
+  linkedin: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7535493755596890112/?actorCompanyId=144008444',
   facebook: 'https://www.facebook.com/profile.php?id=61595892881091',
 };
 
