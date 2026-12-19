@@ -12,6 +12,14 @@ export const efc2026 = {
   prize: '1 billet pour Toronto',
   programmeImage: '/assets/efc-2026-programme.jpg',
 
+  /** Vidéo récap verticale (BRNL Group). Ajouter l'adresse du Short YouTube quand il est en ligne. */
+  recap: {
+    video: '/assets/efc-2026-recap.mp4',
+    poster: '/assets/efc-2026-recap-poster.jpg',
+    youtubeUrl: '',
+    credit: 'BRNL Group',
+  },
+
   programme: [
     { time: '10h30 – 11h00', label: 'Accueil des candidats et des distingués invités' },
     { time: '11h00 – 11h50', label: 'Brunch et networking' },
