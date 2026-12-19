@@ -5,6 +5,7 @@ import { Icon, cx } from '../components/Icon';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SeoMeta } from '../components/SeoMeta';
 import { LiveStreamLinks } from '../components/LiveStreamLinks';
+import { RecapVideo } from '../components/RecapVideo';
 import { efc2026 } from '../data/efc2026';
 import {
   getEventPhase,
@@ -86,6 +87,21 @@ export function EliteFintech2026Page() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* ── Récap vidéo ── */}
+      {efc2026.recap && (
+        <section id="video" className="overflow-hidden bg-ivory-100/60 py-16 md:py-20">
+          <div className="mx-auto max-w-5xl px-5 lg:px-8">
+            <ScrollReveal>
+              <RecapVideo
+                {...efc2026.recap}
+                title="Revivez la finale en 40 secondes"
+                text="Six fintechs, un jury d'experts et un billet pour Toronto : l'ambiance de la grande finale du 5 décembre 2026 à l'Hôtel L'Orchidée, à Owendo."
+              />
+            </ScrollReveal>
+          </div>
+        </section>
+      )}
 
       {/* ── 2. Suivre en direct ── */}
       <section id="direct" className="border-b border-navy-900/10 bg-blue-100">
