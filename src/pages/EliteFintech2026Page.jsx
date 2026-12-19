@@ -175,7 +175,7 @@ export function EliteFintech2026Page() {
             </div>
             <p className="max-w-md text-sm leading-6 text-navy-800/70">
               {efc2026.photos.length
-                ? 'Quelques moments forts. Retrouvez toutes les photos sur nos pages LinkedIn et Facebook.'
+                ? 'Quelques moments forts de la finale du 5 décembre 2026. Retrouvez toutes les photos sur LinkedIn et Facebook.'
                 : 'Les photos seront publiées ici après la finale. Retrouvez-les toutes sur nos pages LinkedIn et Facebook.'}
             </p>
           </ScrollReveal>
@@ -184,7 +184,17 @@ export function EliteFintech2026Page() {
             {efc2026.photos.length
               ? efc2026.photos.slice(0, 3).map((p) => (
                   <figure key={p.src} className="overflow-hidden rounded-3xl border border-navy-900/10 bg-white">
-                    <img src={p.src} alt={p.alt} loading="lazy" className="aspect-[4/3] h-full w-full object-cover" />
+                    <a href={p.src} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden" title="Ouvrir la photo en grand">
+                      <img
+                        src={p.src}
+                        alt={p.alt}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </a>
+                    {p.caption && (
+                      <figcaption className="px-4 py-3 text-sm font-semibold text-navy-900">{p.caption}</figcaption>
+                    )}
                   </figure>
                 ))
               : [0, 1, 2].map((i) => (
