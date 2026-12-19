@@ -31,5 +31,21 @@ export const efc2026 = {
    * Tant que la liste est vide, la page affiche « Photos à venir ».
    * Exemple : { src: '/assets/efc-2026-photo-1.jpg', alt: 'Les six finalistes sur scène' }
    */
-  photos: [],
+  photos: [
+    {
+      src: '/assets/efc-2026-photo-1.jpg',
+      alt: 'BakoAI (PVit), lauréat du Grand Prix, reçoit son billet Libreville – Toronto pour le Canada Africa FinTech Summit 2027',
+      caption: 'Grand Prix : BakoAI (PVit), en route pour Toronto',
+    },
+    {
+      src: '/assets/efc-2026-photo-2.jpg',
+      alt: 'Remise du trophée du 2e prix de l’Elite FinTech Competition 2026 à CLIKPAY',
+      caption: '2e prix : CLIKPAY',
+    },
+    {
+      src: '/assets/efc-2026-photo-3.jpg',
+      alt: 'Photo de groupe des finalistes, du jury et des organisateurs de l’Elite FinTech Competition 2026 à l’Hôtel L’Orchidée',
+      caption: 'Finalistes, jury et organisateurs',
+    },
+  ],
 };
