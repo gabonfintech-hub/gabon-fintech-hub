@@ -16,7 +16,7 @@ export const efc2026 = {
   recap: {
     video: '/assets/efc-2026-recap.mp4',
     poster: '/assets/efc-2026-recap-poster.jpg',
-    youtubeUrl: '',
+    youtubeUrl: 'https://youtube.com/shorts/ybQcK3L0w2s',
     credit: 'BRNL Group',
   },
 
