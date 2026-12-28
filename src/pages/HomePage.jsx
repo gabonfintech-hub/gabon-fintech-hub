@@ -1,5 +1,6 @@
 import { Hero } from '../features/hero/Hero';
 import { ContestHighlight } from '../features/contest/ContestHighlight';
+import { IdeaHook } from '../features/hero/IdeaHook';
 import { Stats } from '../features/stats/Stats';
 import { About } from '../features/about/About';
 import { MissionQuote } from '../features/mission/MissionQuote';
@@ -14,6 +15,9 @@ export function HomePage() {
     <>
       {/* 1. Hero : Vision & Plateforme collaborative */}
       <Hero />
+
+      {/* 1 bis. Accroche porteurs de projet : « Vous avez une idée fintech ? » (écosystème animé + feuille de route) */}
+      <IdeaHook />
 
       {/* 2. Concours FinTech : Section dédiée juste après le Hero (Gratuit & Ouvert à tous) */}
       {/* À CONFIRMER : Dates officielles, étapes du bootcamp et dotations définitives */}
