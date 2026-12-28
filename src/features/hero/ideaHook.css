@@ -1,0 +1,15 @@
+/* Accroche « Vous avez une idée fintech ? » : écosystème animé */
+.ih-orb { position: relative; width: 100%; max-width: 400px; aspect-ratio: 1 / 1; margin: 0 auto; }
+.ih-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); animation: ih-spin linear infinite; pointer-events: none; }
+@keyframes ih-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.ih-core { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; background: #13305b; border: 1px solid rgba(186, 230, 253, 0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(56, 189, 248, 0.2); animation: ih-pulse 4.2s ease-in-out infinite; z-index: 2; }
+@keyframes ih-pulse { 50% { box-shadow: 0 0 100px rgba(56, 189, 248, 0.42), inset 0 0 30px rgba(56, 189, 248, 0.16); } }
+.ih-chip { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(13, 35, 71, 0.94); color: rgba(238, 243, 251, 0.88); animation: ih-float 4.5s ease-in-out infinite, ih-wave 7.8s linear infinite; transition: background 0.35s, color 0.35s, opacity 0.35s; z-index: 3; }
+@keyframes ih-float { 50% { transform: translate(-50%, -50%) translateY(-4px); } }
+@keyframes ih-wave { 0%, 7%, 100% { border-color: rgba(255, 255, 255, 0.18); box-shadow: none; } 3% { border-color: #38bdf8; color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.6); } }
+.ih-chip.on { animation: ih-float 4.5s ease-in-out infinite; background: #e8be5c; color: #061224; border-color: #e8be5c; box-shadow: 0 0 30px rgba(232, 190, 92, 0.65); z-index: 5; }
+.ih-chip.dim { animation: ih-float 4.5s ease-in-out infinite; opacity: 0.6; }
+.ih-proj { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #e8be5c; box-shadow: 0 0 0 6px rgba(232, 190, 92, 0.22), 0 0 24px rgba(232, 190, 92, 0.85); transition: left 1.4s cubic-bezier(0.2, 0.8, 0.2, 1), top 1.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s; z-index: 4; }
+.ih-proj span { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; color: #e8be5c; }
+@media (max-width: 560px) { .ih-chip { font-size: 9px; padding: 3px 7px; } .ih-core { width: 92px; height: 92px; margin: -46px 0 0 -46px; } }
+@media (prefers-reduced-motion: reduce) { .ih-ring, .ih-core, .ih-chip, .ih-chip.on, .ih-chip.dim { animation: none; } .ih-proj { transition: none; } }
